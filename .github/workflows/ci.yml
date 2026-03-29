@@ -31,8 +31,25 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r Requirements.txt
+          pip install -r requirements.txt
           playwright install --with-deps chromium
+
+      - name: Validate secrets
+        run: |
+          if [ -z "$BASE_URL" ]; then
+            echo "ERROR: BASE_URL secret is not set"; exit 1
+          fi
+          if [ -z "$VALID_USER" ]; then
+            echo "ERROR: VALID_USER secret is not set"; exit 1
+          fi
+          if [ -z "$PASSWORD" ]; then
+            echo "ERROR: PASSWORD secret is not set"; exit 1
+          fi
+          echo "All secrets present ✓"
+        env:
+          BASE_URL:    ${{ secrets.BASE_URL }}
+          VALID_USER:  ${{ secrets.VALID_USER }}
+          PASSWORD:    ${{ secrets.PASSWORD }}
 
       - name: Run tests (parallel)
         run: pytest
