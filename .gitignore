@@ -1,0 +1,45 @@
+# ── Virtual environment ──────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Python cache ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── pytest / test artefacts ──────────────────────────────────
+.pytest_cache/
+.cache/
+*.log
+
+# ── HTML report + screenshots (generated on each run) ────────
+reports/
+
+# ── Playwright browser binaries (installed via `playwright install`) ──
+# Uncomment if you want teammates to install browsers themselves
+# ~/.cache/ms-playwright/
+
+# ── Environment / secrets ────────────────────────────────────
+.env
+.env.*
+*.env
+
+# ── IDE / editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS noise ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Build / dist ─────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
