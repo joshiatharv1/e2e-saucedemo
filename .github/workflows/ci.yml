@@ -5,8 +5,8 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
-#   schedule:
-#     - cron: "0 6 * * *"    # daily smoke run at 06:00 UTC
+  schedule:
+    - cron: "0 6 * * *"    # daily smoke run at 06:00 UTC
 
 jobs:
   test:
@@ -19,7 +19,15 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
 
       - name: Install dependencies
         run: |
@@ -29,10 +37,10 @@ jobs:
       - name: Run tests (parallel)
         run: pytest
         env:
-          BASE_URL:    https://www.saucedemo.com
-          VALID_USER:  standard_user
-          LOCKED_USER: locked_out_user
-          PASSWORD:    secret_sauce
+          BASE_URL:    ${{ secrets.BASE_URL }}
+          VALID_USER:  ${{ secrets.VALID_USER }}
+          LOCKED_USER: ${{ secrets.LOCKED_USER }}
+          PASSWORD:    ${{ secrets.PASSWORD }}
           HEADLESS:    true
 
       - name: Upload HTML report
